@@ -228,6 +228,32 @@
     }
 
       /* ========================================
+         HIDE ON SCROLL DOWN, SHOW ON SCROLL UP
+         The Shopify wrapper (not the <section>) is the sticky box: it is the
+         body's child, so it can pin to the viewport top. The announcement bar
+         above scrolls away normally. The script toggles .kd-bar-hidden; the
+         extra --space-8 also hides the MENU cloud and shadows that hang below
+         the bar. Visible state is transform: none so the fixed menu overlay
+         stays relative to the viewport.
+         ======================================== */
+      {%- if section.settings.reveal_on_scroll_up -%}
+        #shopify-section-{{ section.id }} {
+          position: sticky;
+          top: 0;
+          z-index: 100000; /* same level the bar already had (.adjust-menu-on-overlay) */
+          transition: transform 0.35s cubic-bezier(0.76, 0, 0.24, 1);
+        }
+
+        #shopify-section-{{ section.id }}.kd-bar-hidden {
+          transform: translateY(calc(-100% - var(--space-8)));
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          #shopify-section-{{ section.id }} { transition: none; }
+        }
+      {%- endif -%}
+
+      /* ========================================
          HEADER LAYOUT — logo left, pills cluster
          ======================================== */
       .adjust-menu-on-overlay {
@@ -1470,6 +1496,66 @@
       new ResizeObserver(syncHeaderOffset).observe(section);
     }
 
+    // Hide the bar while scrolling down, bring it back as soon as the visitor
+    // scrolls up (anywhere on the page), so the menu is never a long scroll away.
+    {%- if section.settings.reveal_on_scroll_up %}
+    const wrapper = section.closest('.shopify-section');
+    if (wrapper) {
+      // The bar's own offsetTop moves once it is stuck, so a zero-height marker
+      // just before it records where it sits in the flow (below the announcement
+      // bar, if any). Reused when the theme editor re-renders the section.
+      let marker = wrapper.previousElementSibling;
+      if (!marker || !marker.classList.contains('kd-bar-marker')) {
+        marker = document.createElement('div');
+        marker.className = 'kd-bar-marker';
+        marker.setAttribute('aria-hidden', 'true');
+        wrapper.before(marker);
+      }
+
+      let lastY = Math.max(window.scrollY, 0);
+      let ticking = false;
+
+      function setHidden(hidden) {
+        wrapper.classList.toggle('kd-bar-hidden', hidden);
+      }
+
+      function onScroll() {
+        ticking = false;
+        const y = Math.max(window.scrollY, 0);   // iOS rubber-band goes negative
+        const delta = y - lastY;
+
+        // Keep it while the menu is open or the page is locked (cart drawer).
+        if (section.classList.contains('menu-open') || /hidden/.test(document.documentElement.style.overflow)) {
+          lastY = y;
+          return;
+        }
+
+        const naturalTop = marker.getBoundingClientRect().top + y;
+
+        if (y <= naturalTop + wrapper.offsetHeight) {
+          setHidden(false);                       // near the top: always shown
+        } else if (delta > 4) {
+          setHidden(true);                        // scrolling down
+        } else if (delta < -4) {
+          setHidden(false);                       // scrolling up
+        } else {
+          return;                                 // ignore jitter, keep lastY
+        }
+        lastY = y;
+      }
+
+      window.addEventListener('scroll', function () {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(onScroll);
+        }
+      }, { passive: true });
+
+      // Keyboard users tabbing into the bar must see it.
+      wrapper.addEventListener('focusin', function () { setHidden(false); });
+    }
+    {%- endif %}
+
     let originalOverflow;
 
     function openMenu() {
@@ -1629,6 +1715,13 @@
       "label": "Hide all menu buttons (desktop and mobile)",
       "info": "Hides the menu, shop, and cart buttons on both desktop and mobile. Use when you want a logo-only header.",
       "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "reveal_on_scroll_up",
+      "label": "Show bar when scrolling up",
+      "info": "The bar hides while scrolling down and slides back in as soon as the visitor scrolls up, anywhere on the page (mobile and desktop).",
+      "default": true
     },
     {
       "type": "paragraph",
