@@ -9691,9 +9691,13 @@ html.lenis, html.lenis body { height: auto; }
    it). !important: the shell's Tailwind utilities (bg-scheme-text/75, w-5/12, border-l-section, overflow-hidden)
    must give way. */
 .kd-right-drawer__scrim { background: var(--overlay-scrim) !important; }
-/* The header wrapper (.adjust-menu-on-overlay) sits at z-index 100000 so it stays above the MENU overlay; the cart
-   drawer must cover the header too. !important: overrides the shell's z-50 utility. */
-#modals-rightDrawer { z-index: 100001 !important; }
+/* The header bar (hero-logo-with-menu, sticky and shown on scroll up) sits at z-index 100000 so it stays above the
+   MENU overlay; the cart drawer and the other Shapes layers (left drawer, modal, popup — all teleported to <body>)
+   must cover it. !important: overrides the shells' z-40 / z-50 utilities. */
+#modals-rightDrawer,
+#modals-leftDrawer,
+#modals-modal,
+#popups-popup { z-index: 100001 !important; }
 .kd-right-drawer__panel:has(> .kd-drawer:not([style*="display: none"])) {
   width: 100% !important;
   max-width: 100%;
