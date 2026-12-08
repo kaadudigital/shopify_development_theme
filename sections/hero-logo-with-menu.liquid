@@ -1556,15 +1556,15 @@
     }
     {%- endif %}
 
-    let originalOverflow;
-
+    // Scroll lock on <html> only. Locking <body> as well turns <body> into its
+    // own scroll container, so the sticky header bar would stick to <body>
+    // (scrollTop 0) and jump back to the page top — off-screen, taking the
+    // CLOSE button with it, whenever the menu is opened after scrolling.
     function openMenu() {
       syncHeaderOffset();
 
-      originalOverflow = document.body.style.overflow;
       menuOverlay.classList.add('active');
       section.classList.add('menu-open');
-      document.body.style.overflow = 'hidden';
       document.documentElement.style.overflow = 'hidden';
       customMenuButton.setAttribute('aria-expanded', 'true');
       customMenuButton.classList.add('active');
@@ -1573,7 +1573,6 @@
     function closeMenu() {
       menuOverlay.classList.remove('active');
       section.classList.remove('menu-open');
-      document.body.style.overflow = originalOverflow || '';
       document.documentElement.style.overflow = '';
       customMenuButton.setAttribute('aria-expanded', 'false');
       customMenuButton.classList.remove('active');
