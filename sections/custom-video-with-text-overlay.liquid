@@ -83,7 +83,7 @@
 {%- comment -%}
   Kaadu video band: the video under a dark gradient (or a solid overlay colour), centred kicker,
   title, text and a cloud button. Colours follow the landing-page mockup by default (paper kicker,
-  red title with a light outline shadow, purple cloud with a paper label) and are settings.
+  red title (plain, no shadow), purple cloud with a paper label) and are settings.
   Optional button artwork replaces the cloud. Styles: "VIDEO BAND" in assets/base.bundle.css.
 {%- endcomment -%}
 
@@ -91,8 +91,6 @@
   #shopify-section-{{ section.id }} {
     --kd-video-kicker: {{ section.settings.kicker_color | default: '#FFFFF5' }};
     --kd-video-title: {{ section.settings.title_color | default: '#AC0300' }};
-    --kd-video-shadow: {{ section.settings.title_shadow_color | default: '#FFFFF5' }};
-    --kd-video-shadow-m: {{ section.settings.title_shadow_color_mobile | default: '#AEFF64' }};
     --kd-video-text: {{ section.settings.text_color | default: '#FFFFF5' }};
     --kd-video-btn: {{ section.settings.button_color | default: '#542A76' }};
     --kd-video-btn-label: {{ section.settings.button_label_color | default: '#FFFFF5' }};
@@ -126,7 +124,7 @@
 {%- endstyle -%}
 
 <section
-  class="kd-video{% if is_hero %} kd-video--hero{% endif %}{% unless section.settings.title_shadow %} kd-video--no-shadow{% endunless %} grid bg-scheme-background text-scheme-text {% if section.settings.use_gradient_background %}bg-scheme-gradient{% endif %} {% unless section.settings.style == 'inset' %}full-bleed-section{% endunless %} relative overflow-hidden"
+  class="kd-video{% if is_hero %} kd-video--hero{% endif %} grid bg-scheme-background text-scheme-text {% if section.settings.use_gradient_background %}bg-scheme-gradient{% endif %} {% unless section.settings.style == 'inset' %}full-bleed-section{% endunless %} relative overflow-hidden"
   data-color-scheme="{{ section.settings.color_scheme }}"
   {% unless section.settings.scroll_motion %} data-kd-motion="off"{% endunless %}
 >
@@ -705,18 +703,21 @@
       "type": "checkbox",
       "id": "title_shadow",
       "label": "Title outline shadow",
-      "default": true
+      "info": "Unused — the title has no shadow any more.",
+      "default": false
     },
     {
       "type": "color",
       "id": "title_shadow_color",
       "label": "Title shadow (desktop)",
+      "info": "Unused — the title has no shadow any more.",
       "default": "#FFFFF5"
     },
     {
       "type": "color",
       "id": "title_shadow_color_mobile",
       "label": "Title shadow (mobile)",
+      "info": "Unused — the title has no shadow any more.",
       "default": "#AEFF64"
     },
     {

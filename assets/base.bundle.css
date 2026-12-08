@@ -7733,12 +7733,8 @@ section.kd-iw-band { --media-border-radius: 0px; background-color: var(--kd-iw-b
 .justify-start .kd-video__content { align-items: flex-start; }
 .justify-end   .kd-video__content { align-items: flex-end; }
 .kd-video__kicker { margin: 0; color: var(--kd-video-kicker, var(--paper)); }
-.kd-video__title  {
-  margin: 0;
-  color: var(--kd-video-title, var(--red));
-  text-shadow: 2px 2px 0 var(--kd-video-shadow-m, var(--lime));
-}
-.kd-video--no-shadow .kd-video__title { text-shadow: none; }
+/* Plain display title, no shadow — same treatment as the People cards heading. */
+.kd-video__title  { margin: 0; color: var(--kd-video-title, var(--red)); }
 .kd-video__text   { color: var(--kd-video-text, var(--paper)); }
 .kd-video__text > :first-child { margin-top: 0; }
 .kd-video__text > :last-child  { margin-bottom: 0; }
@@ -7753,8 +7749,6 @@ section.kd-iw-band { --media-border-radius: 0px; background-color: var(--kd-iw-b
 .kd-video__play { width: 1em; height: 1em; flex-shrink: 0; }
 .kd-video__label--desktop { display: none; }
 @media (min-width: 768px) {
-  .kd-video__title { text-shadow: -2px -2px 2px var(--kd-video-shadow, var(--paper)); }
-  .kd-video--no-shadow .kd-video__title { text-shadow: none; }
   .kd-video__label--mobile { display: none; }
   .kd-video__label--desktop { display: inline; }
 }
