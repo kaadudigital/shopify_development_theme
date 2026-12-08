@@ -237,15 +237,18 @@
          stays relative to the viewport.
          ======================================== */
       {%- if section.settings.reveal_on_scroll_up -%}
-        #shopify-section-{{ section.id }} {
-          position: sticky;
-          top: 0;
-          z-index: 100000; /* same level the bar already had (.adjust-menu-on-overlay) */
-          transition: transform 0.35s cubic-bezier(0.76, 0, 0.24, 1);
-        }
+        /* Mobile only (below 768px); larger screens keep the bar in the flow. */
+        @media (max-width: 767px) {
+          #shopify-section-{{ section.id }} {
+            position: sticky;
+            top: 0;
+            z-index: 100000; /* same level the bar already had (.adjust-menu-on-overlay) */
+            transition: transform 0.35s cubic-bezier(0.76, 0, 0.24, 1);
+          }
 
-        #shopify-section-{{ section.id }}.kd-bar-hidden {
-          transform: translateY(calc(-100% - var(--space-8)));
+          #shopify-section-{{ section.id }}.kd-bar-hidden {
+            transform: translateY(calc(-100% - var(--space-8)));
+          }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -1498,6 +1501,7 @@
 
     // Hide the bar while scrolling down, bring it back as soon as the visitor
     // scrolls up (anywhere on the page), so the menu is never a long scroll away.
+    // Mobile only (below 768px).
     {%- if section.settings.reveal_on_scroll_up %}
     const wrapper = section.closest('.shopify-section');
     if (wrapper) {
@@ -1519,10 +1523,22 @@
         wrapper.classList.toggle('kd-bar-hidden', hidden);
       }
 
+      const mobileQuery = window.matchMedia('(max-width: 767px)');
+      mobileQuery.addEventListener('change', function () {
+        if (!mobileQuery.matches) setHidden(false);
+      });
+
       function onScroll() {
         ticking = false;
         const y = Math.max(window.scrollY, 0);   // iOS rubber-band goes negative
         const delta = y - lastY;
+
+        // Mobile only: on larger screens the bar is not sticky, never hide it.
+        if (!mobileQuery.matches) {
+          setHidden(false);
+          lastY = y;
+          return;
+        }
 
         // Keep it while the menu is open or the page is locked (cart drawer).
         if (section.classList.contains('menu-open') || /hidden/.test(document.documentElement.style.overflow)) {
@@ -1719,7 +1735,7 @@
       "type": "checkbox",
       "id": "reveal_on_scroll_up",
       "label": "Show bar when scrolling up",
-      "info": "The bar hides while scrolling down and slides back in as soon as the visitor scrolls up, anywhere on the page (mobile and desktop).",
+      "info": "The bar hides while scrolling down and slides back in as soon as the visitor scrolls up, anywhere on the page. Mobile only (below 768px); on larger screens the bar scrolls away with the page.",
       "default": true
     },
     {
