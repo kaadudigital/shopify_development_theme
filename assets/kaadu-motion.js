@@ -4,7 +4,8 @@
    down are hidden here before the visitor reaches them. Each section plays once when its top reaches 70 % of the
    viewport (sections already in view play at once), then hands its elements back to the stylesheet. No reduced
    motion, no GSAP → the class goes and everything shows.
-   Effects: words (headings slide up word by word from a line mask), rise (kicker, text, buttons fade up), pop
+   Effects: words (headings slide up word by word from a line mask), buttons (cloud buttons in the rise list slide up
+   from the same kind of mask, clipped to their own box so no wrapper changes the layout), rise (kicker, text fade up), pop
    (pills, badges and sticker artwork scale and turn in), cards (cards, tiles and rows come in one by one), media
    (images rise in; first-section images are never hidden, LCP) and parallax (scrubbed ±4 % on photos), plus the
    ticker, which only runs while it is on screen. Timing (S-11): power3.out, headings 0.9 s, text and cards 0.8 s
@@ -109,6 +110,12 @@
   function off(scope) { return !!(scope.matches('[data-kd-motion="off"]') || scope.querySelector('[data-kd-motion="off"]')); }
   function unique(arr) { return arr.filter(function (el, i) { return arr.indexOf(el) === i; }); }
   function inViewX(el) { var r = el.getBoundingClientRect(); return r.right > 0 && r.left < window.innerWidth; }
+  // A rise target that holds nothing but cloud buttons (or is one) gets the masked button slide instead of the fade.
+  function buttonOnly(el) {
+    if (el.matches('.kd-btn')) return true;
+    var kids = Array.prototype.slice.call(el.children);
+    return kids.length > 0 && kids.every(buttonOnly);
+  }
   function inViewY(el) { var r = el.getBoundingClientRect(); return r.top < window.innerHeight * 0.7 && r.bottom > 0; }
 
   function setup(section, entry) {
@@ -125,7 +132,7 @@
         // Hand every target back to the stylesheet: the pre-hide stops (kd-motion-done) and the inline styles go,
         // so CSS that hides an element on purpose wins again. Parallax targets keep their scrubbed transform.
         scope.classList.add('kd-motion-done');
-        gsap.set(revealed, { clearProps: 'visibility,opacity' });
+        gsap.set(revealed, { clearProps: 'visibility,opacity,clipPath' });
         gsap.set(revealed.filter(function (el) { return !el.kdParallax; }), { clearProps: 'transform' });
       }
     });
@@ -156,7 +163,25 @@
       }
     }
 
-    var rise = list(scope, entry.rise);
+    var rise = [];
+    var buttons = [];
+    var riseAll = list(scope, entry.rise);
+    riseAll.forEach(function (el) {
+      // A wrapper whose parts are rise targets themselves (.kd-iw__cta = actions + note) just shows: its parts move.
+      var wrapsTargets = riseAll.some(function (o) { return o !== el && el.contains(o); });
+      if (wrapsTargets) { gsap.set(el, { autoAlpha: 1 }); revealed.push(el); return; }
+      if (!buttonOnly(el)) { rise.push(el); return; }
+      if (!el.matches('.kd-btn')) { gsap.set(el, { autoAlpha: 1 }); revealed.push(el); }
+      buttons = buttons.concat(el.matches('.kd-btn') ? [el] : list(el, '.kd-btn'));
+    });
+    if (buttons.length) {
+      // Like the heading line mask: the button rises from below its own bottom edge. The clip window follows the
+      // slide (bottom inset = yPercent), with room around it for the cloud's shadow, which opens up as it lands.
+      revealed = revealed.concat(buttons);
+      tl.fromTo(buttons,
+        { yPercent: 110, clipPath: 'inset(-50% -50% 110% -50%)', autoAlpha: 1 },
+        { yPercent: 0, clipPath: 'inset(-50% -50% -50% -50%)', autoAlpha: 1, duration: 0.9, stagger: 0.07 }, 0.2);
+    }
     revealed = revealed.concat(rise);
     if (rise.length) tl.fromTo(rise, { y: 20, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.8, stagger: 0.07 }, 0.15);
 
