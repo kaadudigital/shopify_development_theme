@@ -9312,6 +9312,9 @@ html.kd-motion .shopify-section:not(.kd-motion-done):not(:has([data-kd-motion="o
    «GEFRIERGETROCKNET.» at 390px) must keep its last letters, so only the vertical axis is clipped. !important beats
    the inline style. */
 [class$="line-mask"] { overflow-x: visible !important; overflow-y: clip !important; }
+/* Headroom for accents above capitals (the dots of «Ä» in Fagies sit above the line box): the clip window grows
+   upward by padding and the negative margin gives the space back, so line spacing does not change. */
+[class$="line-mask"] { padding-top: 0.25em; margin-top: -0.25em; }
 /* Ticker: the loop runs only while the band is on screen (kaadu-motion.js toggles .kd-ticker--live). */
 .kd-ticker--gated:not(.kd-ticker--live) .kd-ticker__track { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {
