@@ -6933,7 +6933,7 @@ html.no-js .no-js\:space-y-1 > :not([hidden]) ~ :not([hidden]) {
   text-transform: uppercase;
   letter-spacing: 0;
 }
-.kd-display-crunchys { font-size: 48px; line-height: 0.92; }
+.kd-display-crunchys { font-size: 48px; line-height: 1.05; } /* proposed: DS says 0.92; [br]-broken lines touched (2026-12-08), 1.05 as .kd-display-quote */
 .kd-display-hero     { font-size: 46px; line-height: 0.98; }
 .kd-display-h2       { font-size: 34px; line-height: 0.95; }
 .kd-display-h2-tight { font-size: 28px; line-height: 0.95; }
@@ -7007,7 +7007,7 @@ html.no-js .no-js\:space-y-1 > :not([hidden]) ~ :not([hidden]) {
 }
 .h1           { font-size: 46px !important; line-height: 0.98 !important; }
 .h2           { font-size: 34px !important; line-height: 0.95 !important; }
-.mega-heading { font-size: 48px !important; line-height: 0.92 !important; text-align: center; vertical-align: middle; }
+.mega-heading { font-size: 48px !important; line-height: 1.05 !important; /* proposed, as .kd-display-crunchys */ text-align: center; vertical-align: middle; }
 @media (min-width: 768px) {
   .h1           { font-size: 60px !important; }
   .h2           { font-size: 48px !important; }
