@@ -31,6 +31,7 @@
             "enable_mobile_style": true,
             "style_mobile": "circles-3-patterned_1200x67",
             "flip_horizontal": false,
+            "flip_vertical": false,
             "enable_animation": true,
             "animation_direction": ""
           }
@@ -44,6 +45,7 @@
             "enable_mobile_style": true,
             "style_mobile": "circles-3-patterned_1200x67",
             "flip_horizontal": false,
+            "flip_vertical": false,
             "enable_animation": true,
             "animation_direction": ""
           }
@@ -151,6 +153,7 @@
             "enable_mobile_style": false,
             "style_mobile": "circles-3-patterned_1200x67",
             "flip_horizontal": false,
+            "flip_vertical": false,
             "enable_animation": false,
             "animation_direction": ""
           }
@@ -240,6 +243,7 @@
             "enable_mobile_style": true,
             "style_mobile": "circles-3-patterned_1200x67",
             "flip_horizontal": false,
+            "flip_vertical": false,
             "enable_animation": true,
             "animation_direction": ""
           }
@@ -367,19 +371,6 @@
     "kaadu_people_cards_wP7k2m": {
       "type": "kaadu-people-cards",
       "blocks": {
-        "shape_divider_wppfCQ": {
-          "type": "shape_divider",
-          "settings": {
-            "target_section": "below",
-            "target_section_color_scheme": "scheme1",
-            "style": "circles-2.5-patterned_1200x54",
-            "enable_mobile_style": false,
-            "style_mobile": "circles-2.5-patterned_1200x54",
-            "flip_horizontal": false,
-            "enable_animation": false,
-            "animation_direction": ""
-          }
-        },
         "card_1": {
           "type": "card",
           "settings": {
@@ -434,7 +425,6 @@
         }
       },
       "block_order": [
-        "shape_divider_wppfCQ",
         "card_1",
         "card_2",
         "card_3",
@@ -487,6 +477,25 @@
     },
     "pack_selector_cEiAYy": {
       "type": "custom-packaging-selector",
+      "blocks": {
+        "shape_divider_9EiYf8": {
+          "type": "shape_divider",
+          "settings": {
+            "target_section": "above",
+            "target_section_color_scheme": "scheme2",
+            "style": "circles-2.5-patterned_1200x54",
+            "enable_mobile_style": false,
+            "style_mobile": "circles-2.5-patterned_1200x54",
+            "flip_horizontal": false,
+            "flip_vertical": false,
+            "enable_animation": false,
+            "animation_direction": ""
+          }
+        }
+      },
+      "block_order": [
+        "shape_divider_9EiYf8"
+      ],
       "name": "Custom Packaging Selector",
       "settings": {
         "product": "bananen-crunchys",
@@ -641,6 +650,7 @@
             "enable_mobile_style": false,
             "style_mobile": "circles-3-patterned_1200x67",
             "flip_horizontal": false,
+            "flip_vertical": false,
             "enable_animation": false,
             "animation_direction": ""
           }
@@ -654,6 +664,7 @@
             "enable_mobile_style": false,
             "style_mobile": "waves-1-patterned_1200x20",
             "flip_horizontal": false,
+            "flip_vertical": false,
             "enable_animation": false,
             "animation_direction": ""
           }
@@ -876,6 +887,7 @@
             "enable_mobile_style": false,
             "style_mobile": "waves-1-patterned_1200x20",
             "flip_horizontal": false,
+            "flip_vertical": false,
             "enable_animation": false,
             "animation_direction": ""
           }
@@ -889,6 +901,7 @@
             "enable_mobile_style": false,
             "style_mobile": "waves-1-patterned_1200x20",
             "flip_horizontal": false,
+            "flip_vertical": false,
             "enable_animation": false,
             "animation_direction": ""
           }
@@ -969,6 +982,7 @@
             "enable_mobile_style": false,
             "style_mobile": "waves-1-patterned_1200x20",
             "flip_horizontal": false,
+            "flip_vertical": false,
             "enable_animation": false,
             "animation_direction": ""
           }
@@ -1017,6 +1031,7 @@
             "enable_mobile_style": false,
             "style_mobile": "waves-1-patterned_1200x20",
             "flip_horizontal": false,
+            "flip_vertical": false,
             "enable_animation": false,
             "animation_direction": ""
           }
@@ -1134,6 +1149,7 @@
             "enable_mobile_style": false,
             "style_mobile": "waves-1-patterned_1200x20",
             "flip_horizontal": false,
+            "flip_vertical": false,
             "enable_animation": false,
             "animation_direction": ""
           }
@@ -1147,6 +1163,7 @@
             "enable_mobile_style": false,
             "style_mobile": "waves-1-patterned_1200x20",
             "flip_horizontal": false,
+            "flip_vertical": false,
             "enable_animation": false,
             "animation_direction": ""
           }
