@@ -233,12 +233,16 @@
   }
   {%- endif -%}
 
+  {%- comment -%} The divider's height is added to the section's own padding on that side: sections that pad their
+    outer element expose it as --kd-pad-top / --kd-pad-bottom (.kd-people, .kd-pack, .kd-ic, .py-section-vertical-spacing);
+    the others pad an inner wrapper, so 0px + the height is already additive. {%- endcomment -%}
+  {%- assign pad_side = padding_position | remove: 'padding-' -%}
   {%- unless no_padding -%}
   #shopify-section-{{ section.id }} > data-island,
   #shopify-section-{{ section.id }} > section,
   #shopify-section-{{ section.id }} > footer,
   #shopify-section-{{ section.id }} [data-related-products-section] {
-    {{ padding_position }}: {% if mobile_override %}{{ mobile_height | divided_by: mobile_width | times: 100.0 }}%{% else %}{{ desktop_height | divided_by: desktop_width | times: 100.0 }}%{% endif %};
+    {{ padding_position }}: calc(var(--kd-pad-{{ pad_side }}, 0px) + {% if mobile_override %}{{ mobile_height | divided_by: mobile_width | times: 100.0 }}%{% else %}{{ desktop_height | divided_by: desktop_width | times: 100.0 }}%{% endif %});
   }
   {%- if mobile_override %}
   @media (min-width: 768px) {
@@ -246,7 +250,7 @@
     #shopify-section-{{ section.id }} > section,
     #shopify-section-{{ section.id }} > footer,
     #shopify-section-{{ section.id }} [data-related-products-section] {
-      {{ padding_position }}: {{ desktop_height | divided_by: desktop_width | times: 100.0 }}%;
+      {{ padding_position }}: calc(var(--kd-pad-{{ pad_side }}, 0px) + {{ desktop_height | divided_by: desktop_width | times: 100.0 }}%);
     }
   }
   {%- endif -%}

@@ -67,31 +67,6 @@
   @media (min-width: {{ fit_width }}px) {
     #{{ section.id }} .kd-people__hint { visibility: hidden !important; }
   }
-
-  {%- comment -%} Formteiler: the divider's height is added to the section's own padding on its side (the snippet
-    would replace that padding, so it renders with no_padding: true below). Heights are % of the width, as in the snippet. {%- endcomment -%}
-  {%- for divider in section.blocks -%}
-    {%- if divider.type == 'shape_divider' -%}
-      {%- liquid
-        assign d_dims = divider.settings.style | split: '_' | last | split: 'x'
-        assign d_pct = d_dims[1] | plus: 0.0 | divided_by: d_dims[0] | times: 100.0
-        assign d_pct_m = d_pct
-        if divider.settings.enable_mobile_style and divider.settings.style_mobile != blank
-          assign m_dims = divider.settings.style_mobile | split: '_' | last | split: 'x'
-          assign d_pct_m = m_dims[1] | plus: 0.0 | divided_by: m_dims[0] | times: 100.0
-        endif
-        if divider.settings.target_section == 'above'
-          assign d_side = 'top'
-        else
-          assign d_side = 'bottom'
-        endif
-      -%}
-  #{{ section.id }} { --kd-people-divider-{{ d_side }}: {{ d_pct_m }}%; }
-  @media (min-width: 768px) {
-    #{{ section.id }} { --kd-people-divider-{{ d_side }}: {{ d_pct }}%; }
-  }
-    {%- endif -%}
-  {%- endfor -%}
 {%- endstyle -%}
 
 <section
@@ -240,7 +215,7 @@
     render 'block-sticker', block: sticker
   endfor
   for shape_divider in shape_dividers
-    render 'block-shape-divider', block: shape_divider, no_padding: true
+    render 'block-shape-divider', block: shape_divider
   endfor
 -%}
 
