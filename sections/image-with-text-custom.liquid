@@ -28,6 +28,7 @@
     {%- if section.settings.card_link_color != blank %}
     --kd-iw-card-link: {{ section.settings.card_link_color }};
     {%- endif %}
+    {%- comment -%} Card titles: own colour (card_title_color), independent of the eyebrow / kicker colour. {%- endcomment -%}
     {%- if section.settings.card_title_color != blank %}
     --kd-iw-card-title: {{ section.settings.card_title_color }};
     {%- endif %}
