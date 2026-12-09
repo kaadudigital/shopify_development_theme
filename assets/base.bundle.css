@@ -7112,6 +7112,25 @@ html.no-js .no-js\:space-y-1 > :not([hidden]) ~ :not([hidden]) {
   color: inherit;
 }
 .kd-link::before { content: "\2736\00a0"; }
+/* Custom star (Theme settings → Icons → «Star icon»): html.kd-custom-star swaps the ✶ glyph for the uploaded SVG on
+   every text-link star (also the cart remove link, the drawer Abo link and the footer links). Masked with the link
+   colour by default; .kd-custom-star--own keeps the SVG's own colours. Not underlined on hover (inline-block). */
+html.kd-custom-star :is(.kd-link, .kd-line__remove, .kd-drawer__abo-link, .kd-footer__social a, .kd-footer__legal a)::before {
+  content: "";
+  display: inline-block;
+  width: var(--kd-star-size, 0.9em);
+  height: var(--kd-star-size, 0.9em);
+  margin-inline-end: 0.35em;
+  vertical-align: -0.1em;
+  background-color: currentColor;
+  -webkit-mask: var(--kd-star) center / contain no-repeat;
+  mask: var(--kd-star) center / contain no-repeat;
+}
+html.kd-custom-star--own :is(.kd-link, .kd-line__remove, .kd-drawer__abo-link, .kd-footer__social a, .kd-footer__legal a)::before {
+  background: var(--kd-star) center / contain no-repeat;
+  -webkit-mask: none;
+  mask: none;
+}
 .kd-link:hover   { text-decoration: underline; text-underline-offset: 3px; }
 
 /* ── SECTION HEADING — kicker + Fagies h2 ─────────────────────── */

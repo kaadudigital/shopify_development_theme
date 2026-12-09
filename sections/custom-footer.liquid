@@ -124,8 +124,9 @@
     text-decoration: none;
   }
 
-  #{{ section.id }} .kd-footer__social a::before,
-  #{{ section.id }} .kd-footer__legal a::before {
+  /* ✶ glyph only without a custom star (html.kd-custom-star → assets/base.bundle.css «TEXT LINKS») */
+  html:not(.kd-custom-star) #{{ section.id }} .kd-footer__social a::before,
+  html:not(.kd-custom-star) #{{ section.id }} .kd-footer__legal a::before {
     content: "\2736\00a0";
   }
 
