@@ -7593,6 +7593,9 @@ section.kd-iw-band { --media-border-radius: 0px; background-color: var(--kd-iw-b
   letter-spacing: 0.04em;
   cursor: pointer;
 }
+/* Text links on cards (image-with-text cards, People cards) match the secondary link beside the cloud button. */
+.kd-iw__card-link,
+.kd-card__link { font-family: var(--font-sans); font-size: 17px; line-height: 1.4; letter-spacing: 0.04em; }
 .kd-iw__label--desktop { display: none; }
 @media (min-width: 768px) {
   .kd-iw__label--mobile { display: none; }

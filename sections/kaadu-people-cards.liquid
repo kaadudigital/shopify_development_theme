@@ -147,7 +147,7 @@
                   {%- render 'kd-button', label: section.settings.link_label, url: block.settings.link, variant: 'outline' -%}
                 {%- endif -%}
                 {%- if has_text_link -%}
-                  <a class="kd-link kd-card__link kd-body-sm" href="{{ block.settings.text_link }}">{{ block.settings.text_link_label | escape }}</a>
+                  <a class="kd-link kd-card__link" href="{{ block.settings.text_link }}">{{ block.settings.text_link_label | escape }}</a>
                 {%- endif -%}
               </div>
             {%- endif -%}

@@ -178,7 +178,7 @@
                 <div class="kd-iw__card-text kd-body rte">{{ card.settings.text | replace: '[BR]', '<br>' | replace: '[br]', '<br>' | replace: '[NBSP]', '&nbsp;' | replace: '[nbsp]', '&nbsp;' }}</div>
               {%- endif -%}
               {%- if card.settings.link_label != blank and card.settings.link != blank -%}
-                <a class="kd-link kd-iw__card-link kd-body-sm" href="{{ card.settings.link }}">{{ card.settings.link_label | escape | replace: '[BR]', '<br>' | replace: '[br]', '<br>' | replace: '[NBSP]', '&nbsp;' | replace: '[nbsp]', '&nbsp;' }}</a>
+                <a class="kd-link kd-iw__card-link" href="{{ card.settings.link }}">{{ card.settings.link_label | escape | replace: '[BR]', '<br>' | replace: '[br]', '<br>' | replace: '[NBSP]', '&nbsp;' | replace: '[nbsp]', '&nbsp;' }}</a>
               {%- endif -%}
             </li>
           {%- endfor -%}
