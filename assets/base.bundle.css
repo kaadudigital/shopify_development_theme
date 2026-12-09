@@ -8160,7 +8160,8 @@ section.kd-is-band { background-color: var(--kd-is-bg, rgb(var(--color-scheme-ba
 .kd-gallery__slide picture { display: block; width: 100%; height: 100%; }
 .kd-gallery__img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .kd-gallery--cover .kd-gallery__img { object-fit: cover; }
-.kd-gallery--contain:not(.kd-gallery--shaped) .kd-gallery__img { filter: drop-shadow(var(--shadow-product)); }
+/* Packshot shadow only for a single photo: in the multi-photo track the slide edges clip it into an inner shadow. */
+.kd-gallery--contain:not(.kd-gallery--shaped):not([data-kd-gallery]) .kd-gallery__img { filter: drop-shadow(var(--shadow-product)); }
 .kd-gallery--shaped :is(.kd-gallery__img, .kd-gallery__thumb-img) {
   -webkit-mask: var(--kd-gal-mask) center / 100% 100% no-repeat;
   mask: var(--kd-gal-mask) center / 100% 100% no-repeat;
