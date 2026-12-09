@@ -1871,6 +1871,10 @@
           "flip_horizontal": {
             "label": "Horizontal spiegeln"
           },
+          "flip_vertical": {
+            "label": "Vertikal spiegeln",
+            "info": "Stellt das Muster innerhalb seines Streifens auf den Kopf."
+          },
           "enable_animation": {
             "label": "Animation aktivieren",
             "info": "Formbasierte Trennelemente werden beim Animieren schwanken."

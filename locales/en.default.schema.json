@@ -1884,6 +1884,10 @@
           "flip_horizontal": {
             "label": "Flip horizontal"
           },
+          "flip_vertical": {
+            "label": "Flip vertical",
+            "info": "Turns the pattern upside down within its strip."
+          },
           "enable_animation": {
             "label": "Enable animation",
             "info": "Shaped shape dividers will sway when animated."

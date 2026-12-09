@@ -36,6 +36,15 @@
     assign padding_position = 'padding-bottom'
   endif
 
+  # «Flip vertical»: turns the pattern upside down inside its own strip (on top of the above/below flip).
+  if block.settings.flip_vertical
+    if scale_y == 'scaleY(-1)'
+      assign scale_y = 'scaleY(1)'
+    else
+      assign scale_y = 'scaleY(-1)'
+    endif
+  endif
+
   assign viewports = 'desktop' | split: ','
   if mobile_override
     assign viewports = 'mobile,desktop' | split: ','
