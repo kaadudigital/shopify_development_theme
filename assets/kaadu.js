@@ -682,3 +682,65 @@ function kdScrollIntoView(el) {
     apply(form, codesOf(form).filter(function (c) { return c.toUpperCase() !== remove; }), null);
   });
 })();
+
+/* [data-kd-gallery]: product gallery (sections/custom-packaging-selector.liquid). The track is a scroll-snap row
+   (swipe / trackpad); arrows step one photo and wrap around, thumbnails jump, ←/→ work on the focused track. The
+   current photo is marked on its thumbnail (aria-current) and announced in the live region. Scoped per gallery. */
+(function () {
+  'use strict';
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function setup(gallery) {
+    if (gallery.kdGallery) return;
+    gallery.kdGallery = true;
+    var track = gallery.querySelector('[data-kd-gallery-track]');
+    if (!track) return;
+    var slides = Array.prototype.slice.call(track.children);
+    var count = slides.length;
+    if (count < 2) return;
+    var thumbs = Array.prototype.slice.call(gallery.querySelectorAll('[data-kd-gallery-thumb]'));
+    var status = gallery.querySelector('[data-kd-gallery-status]');
+    var index = 0;
+    var ticking = false;
+
+    function mark(i, announce) {
+      index = i;
+      thumbs.forEach(function (t, j) { t.setAttribute('aria-current', j === i ? 'true' : 'false'); });
+      if (announce && status) status.textContent = 'Bild ' + (i + 1) + ' von ' + count;
+    }
+
+    function go(i) {
+      i = (i + count) % count;
+      track.scrollTo({ left: slides[i].offsetLeft, behavior: reduce && reduce.matches ? 'auto' : 'smooth' });
+      mark(i, true);
+    }
+
+    track.addEventListener('scroll', function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () {
+        ticking = false;
+        var i = Math.round(track.scrollLeft / Math.max(track.clientWidth, 1));
+        if (i !== index && i >= 0 && i < count) mark(i, true);
+      });
+    }, { passive: true });
+
+    var prev = gallery.querySelector('[data-kd-gallery-prev]');
+    var next = gallery.querySelector('[data-kd-gallery-next]');
+    if (prev) prev.addEventListener('click', function () { go(index - 1); });
+    if (next) next.addEventListener('click', function () { go(index + 1); });
+    thumbs.forEach(function (t) {
+      t.addEventListener('click', function () { go(parseInt(t.getAttribute('data-kd-gallery-thumb'), 10) || 0); });
+    });
+    track.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(index - 1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); go(index + 1); }
+    });
+
+    mark(0, false);
+  }
+
+  function init(root) { root.querySelectorAll('[data-kd-gallery]').forEach(setup); }
+  init(document);
+  document.addEventListener('shopify:section:load', function (event) { init(event.target); });
+})();

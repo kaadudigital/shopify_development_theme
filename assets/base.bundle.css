@@ -8132,14 +8132,92 @@ section.kd-is-band { background-color: var(--kd-is-bg, rgb(var(--color-scheme-ba
   font-family: var(--font-sans);
 }
 .kd-pack__row { display: flex; flex-direction: column; gap: var(--space-4); }
-.kd-pack__media { display: flex; align-items: center; justify-content: center; }
-.kd-pack__image {
-  display: block;
-  width: auto;
-  max-width: 100%;
-  height: auto;
-  max-height: 280px;
-  filter: drop-shadow(var(--shadow-product));
+.kd-pack__media { display: flex; align-items: center; justify-content: center; min-width: 0; }
+
+/* Product gallery (custom-packaging-selector): one photo per slide in a scroll-snap track (swipe), arrows on the
+   sides and thumbnails below when there is more than one ([data-kd-gallery] in assets/kaadu.js). Sharp corners
+   throughout; optional uploaded shapes mask the photos/thumbnails (--kd-gal-mask) and the arrow background
+   (--kd-gal-arrow-mask). Arrow 48/56px and thumbnail 56/72px are proposed (tap target ≥ 48px; DS has no gallery). */
+.kd-gallery { display: flex; flex-direction: column; gap: var(--space-3); width: 100%; }
+.kd-gallery__stage { position: relative; }
+.kd-gallery__track {
+  position: relative;
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.kd-gallery__track::-webkit-scrollbar { display: none; }
+.kd-gallery__slide {
+  display: flex;
+  flex: 0 0 100%;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: var(--kd-gal-ratio, 1 / 1);
+  scroll-snap-align: start;
+}
+.kd-gallery__slide picture { display: block; width: 100%; height: 100%; }
+.kd-gallery__img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.kd-gallery--cover .kd-gallery__img { object-fit: cover; }
+.kd-gallery--contain:not(.kd-gallery--shaped) .kd-gallery__img { filter: drop-shadow(var(--shadow-product)); }
+.kd-gallery--shaped :is(.kd-gallery__img, .kd-gallery__thumb-img) {
+  -webkit-mask: var(--kd-gal-mask) center / 100% 100% no-repeat;
+  mask: var(--kd-gal-mask) center / 100% 100% no-repeat;
+}
+.kd-gallery__arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--kd-gal-arrow-bg, var(--paper));
+  color: var(--kd-gal-arrow-fg, var(--ink));
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: transform 0.2s ease-out;
+}
+.kd-gallery__arrow--prev { left: 0; }
+.kd-gallery__arrow--next { right: 0; }
+.kd-gallery__arrow:hover { transform: translateY(-50%) scale(1.06); }
+.kd-gallery--arrow-shaped .kd-gallery__arrow { background: transparent; }
+.kd-gallery--arrow-shaped .kd-gallery__arrow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--kd-gal-arrow-bg, var(--paper));
+  -webkit-mask: var(--kd-gal-arrow-mask) center / 100% 100% no-repeat;
+  mask: var(--kd-gal-arrow-mask) center / 100% 100% no-repeat;
+}
+.kd-gallery__arrow-icon { display: block; width: 24px; height: 24px; object-fit: contain; }
+.kd-gallery__arrow-icon--mirror { display: block; transform: scaleX(-1); }
+.kd-gallery__thumbs { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); }
+.kd-gallery__thumb {
+  width: 56px;
+  height: 56px;
+  padding: 2px;
+  border: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.kd-gallery__thumb[aria-current="true"] { border-color: var(--kd-gal-thumb-on, var(--red)); }
+.kd-gallery__thumb-img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.kd-gallery--cover .kd-gallery__thumb-img { object-fit: cover; }
+@media (min-width: 768px) {
+  .kd-gallery__arrow { width: 56px; height: 56px; }
+  .kd-gallery__arrow-icon { width: 28px; height: 28px; }
+  .kd-gallery__thumb { width: 72px; height: 72px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kd-gallery__arrow { transition: none; }
 }
 .kd-pack__panel { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
 .kd-pack__reviews { display: flex; align-items: center; gap: var(--space-2); margin: 0; }
@@ -8240,7 +8318,6 @@ section.kd-is-band { background-color: var(--kd-is-bg, rgb(var(--color-scheme-ba
 
 @media (min-width: 768px) {
   .kd-pack { --kd-pad-top: var(--space-12); --kd-pad-bottom: var(--space-12); }
-  .kd-pack__image { max-height: 480px; }
   /* One capped column (intro, options, stepper + button share its edges) keeps the option tiles and the cloud
      button near their natural proportions on wide screens; photo + column stay centred as a group. */
   .kd-pack__panel { gap: var(--space-5); width: 100%; max-width: 600px; align-self: center; }
@@ -8262,17 +8339,11 @@ section.kd-is-band { background-color: var(--kd-is-bg, rgb(var(--color-scheme-ba
 }
 @media (min-width: 992px) {
   .kd-pack__row { flex-direction: row; align-items: center; justify-content: center; gap: var(--space-10); }
-  .kd-pack__media { flex: 0 0 min(560px, 42%); }
-  .kd-pack__image { max-height: 760px; }
+  .kd-pack__media { flex: 0 0 50%; } /* the gallery takes half the row */
   .kd-pack__panel { flex: 1 1 0; align-self: auto; }
 }
 @media (min-width: 1441px) {
-  .kd-pack__media { flex-basis: 640px; }
   .kd-pack__row { gap: var(--space-12); }
-}
-@media (min-width: 1800px) {
-  .kd-pack__media { flex-basis: 760px; }
-  .kd-pack__image { max-height: 900px; }
 }
 
 /* Product page buy box (product template, .kd-pack--page): DS product page — photo and details 50/50 from 768px,
@@ -8303,7 +8374,6 @@ section.kd-is-band { background-color: var(--kd-is-bg, rgb(var(--color-scheme-ba
   .kd-pack--page .kd-pack__row { flex-direction: row; align-items: flex-start; justify-content: center; gap: var(--space-5); }
   .kd-pack--page .kd-pack__media { flex: 1 1 0; min-width: 0; position: sticky; top: var(--space-5); }
   .kd-pack--page .kd-pack__panel { flex: 1 1 0; max-width: none; align-self: auto; }
-  .kd-pack--page .kd-pack__image { max-height: min(856px, calc(100vh - 2 * var(--space-5))); }
 }
 /* Tablet / small desktop: the 50/50 panel is too narrow for three pack tiles, so packs and rhythms keep the mobile
    rows (price right, «Empfohlen» on the top edge of the row). */

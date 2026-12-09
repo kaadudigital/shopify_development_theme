@@ -88,6 +88,22 @@
 {%- endstyle -%}
 {%- endif -%}
 
+{%- comment -%} Gallery (always, not only with «Use the colours below»): format, shapes and arrow colours. {%- endcomment -%}
+{%- style -%}
+  #{{ section.id }} {
+    --kd-gal-ratio: {{ section.settings.gallery_ratio | default: '1 / 1' }};
+    --kd-gal-thumb-on: {{ section.settings.thumb_active_color }};
+    --kd-gal-arrow-bg: {{ section.settings.arrow_bg }};
+    --kd-gal-arrow-fg: {{ section.settings.arrow_color }};
+    {%- if section.settings.gallery_shape != blank %}
+    --kd-gal-mask: url("{{ section.settings.gallery_shape | image_url: width: 1200 }}");
+    {%- endif %}
+    {%- if section.settings.arrow_shape != blank %}
+    --kd-gal-arrow-mask: url("{{ section.settings.arrow_shape | image_url: width: 240 }}");
+    {%- endif %}
+  }
+{%- endstyle -%}
+
 <section
   id="{{ section.id }}"
   class="kd-pack kd-section relative{% unless on_product_page %} overflow-hidden{% endunless %}{% unless section.settings.use_custom_colors %} kd-pack--scheme{% endunless %}{% if on_product_page %} kd-pack--page{% endif %}"
@@ -98,23 +114,123 @@
     <span id="{{ section.settings.anchor_id | handleize }}" class="kd-anchor" aria-hidden="true"></span>
   {%- endif -%}
   <div class="kd-wide kd-pack__row relative z-10">
+    {%- comment -%} Gallery: the section's photos (1–6) when any is set, else the product's images (max 10).
+      More than one photo: swipe / scroll-snap track, arrows and thumbnails ([data-kd-gallery] in assets/kaadu.js).
+      Shapes (photo mask, arrow icon, arrow background) are optional uploads; without them everything is square. {%- endcomment -%}
+    {%- liquid
+      assign manual_keys = ''
+      for n in (1..6)
+        assign key = 'gallery_image_' | append: n
+        if section.settings[key] != blank
+          assign manual_keys = manual_keys | append: key | append: ','
+        endif
+      endfor
+      assign manual_keys = manual_keys | split: ','
+      assign gallery_count = manual_keys.size
+      assign gallery_manual = true
+      if gallery_count == 0 and kd_product != blank
+        assign gallery_manual = false
+        assign gallery_count = kd_product.images.size
+        if gallery_count > 10
+          assign gallery_count = 10
+        endif
+      endif
+      assign gallery_last = gallery_count | minus: 1
+    -%}
     <div class="kd-pack__media">
-      {%- if image != blank -%}
-        <picture>
-          {%- if section.settings.image_mobile != blank -%}
-            <source media="(max-width: 767.98px)" srcset="{{ image_mobile | image_url: width: 800 }}">
+      {%- if gallery_count > 0 -%}
+        <div
+          class="kd-gallery{% if section.settings.gallery_shape != blank %} kd-gallery--shaped{% endif %}{% if section.settings.arrow_shape != blank %} kd-gallery--arrow-shaped{% endif %} kd-gallery--{{ section.settings.gallery_fit | default: 'contain' }}"
+          {%- if gallery_count > 1 %} data-kd-gallery role="region" aria-roledescription="carousel" aria-label="Produktbilder"{% endif %}
+        >
+          <div class="kd-gallery__stage">
+            <div class="kd-gallery__track" id="{{ section.id }}-gallery"{% if gallery_count > 1 %} tabindex="0" aria-label="Produktbilder, mit Pfeiltasten wechseln" data-kd-gallery-track{% endif %}>
+              {%- for i in (0..gallery_last) -%}
+                {%- liquid
+                  if gallery_manual
+                    assign g_key = manual_keys[i]
+                    assign g_image = section.settings[g_key]
+                  else
+                    assign g_image = kd_product.images[i]
+                  endif
+                  if forloop.first
+                    assign g_alt = section.settings.image_alt | default: g_image.alt | default: title
+                  else
+                    assign g_alt = g_image.alt | default: title
+                  endif
+                  assign g_loading = 'lazy'
+                  assign g_priority = 'auto'
+                  if forloop.first and section.index == 1
+                    assign g_loading = 'eager'
+                    assign g_priority = 'high'
+                  endif
+                -%}
+                <div class="kd-gallery__slide"{% if gallery_count > 1 %} role="group" aria-roledescription="Folie" aria-label="{{ forloop.index }} von {{ gallery_count }}"{% endif %}>
+                  <picture>
+                    {%- if forloop.first and section.settings.image_mobile != blank -%}
+                      <source media="(max-width: 767.98px)" srcset="{{ image_mobile | image_url: width: 800 }} 800w, {{ image_mobile | image_url: width: 1200 }} 1200w" sizes="100vw">
+                    {%- endif -%}
+                    {{
+                      g_image
+                      | image_url: width: 1800
+                      | image_tag:
+                        class: 'kd-gallery__img',
+                        widths: '400, 600, 800, 1000, 1200, 1500, 1800',
+                        sizes: '(min-width: 768px) 50vw, 100vw',
+                        loading: g_loading,
+                        fetchpriority: g_priority,
+                        alt: g_alt
+                    }}
+                  </picture>
+                </div>
+              {%- endfor -%}
+            </div>
+
+            {%- if gallery_count > 1 -%}
+              {%- capture arrow_default -%}
+                <svg class="kd-gallery__arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12h17M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter"/></svg>
+              {%- endcapture -%}
+              <button class="kd-gallery__arrow kd-gallery__arrow--prev" type="button" aria-label="Vorheriges Bild" aria-controls="{{ section.id }}-gallery" data-kd-gallery-prev>
+                {%- if section.settings.arrow_icon_prev != blank -%}
+                  {{ section.settings.arrow_icon_prev | image_url: width: 120 | image_tag: class: 'kd-gallery__arrow-icon', alt: '', loading: 'lazy' }}
+                {%- elsif section.settings.arrow_icon != blank -%}
+                  {{ section.settings.arrow_icon | image_url: width: 120 | image_tag: class: 'kd-gallery__arrow-icon kd-gallery__arrow-icon--mirror', alt: '', loading: 'lazy' }}
+                {%- else -%}
+                  <span class="kd-gallery__arrow-icon--mirror">{{ arrow_default }}</span>
+                {%- endif -%}
+              </button>
+              <button class="kd-gallery__arrow kd-gallery__arrow--next" type="button" aria-label="Nächstes Bild" aria-controls="{{ section.id }}-gallery" data-kd-gallery-next>
+                {%- if section.settings.arrow_icon != blank -%}
+                  {{ section.settings.arrow_icon | image_url: width: 120 | image_tag: class: 'kd-gallery__arrow-icon', alt: '', loading: 'lazy' }}
+                {%- else -%}
+                  {{ arrow_default }}
+                {%- endif -%}
+              </button>
+            {%- endif -%}
+          </div>
+
+          {%- if gallery_count > 1 and section.settings.gallery_thumbnails -%}
+            <div class="kd-gallery__thumbs" role="group" aria-label="Bild wählen">
+              {%- for i in (0..gallery_last) -%}
+                {%- liquid
+                  if gallery_manual
+                    assign g_key = manual_keys[i]
+                    assign g_image = section.settings[g_key]
+                  else
+                    assign g_image = kd_product.images[i]
+                  endif
+                -%}
+                <button class="kd-gallery__thumb" type="button" aria-label="Bild {{ forloop.index }} zeigen" aria-current="{% if forloop.first %}true{% else %}false{% endif %}" data-kd-gallery-thumb="{{ i }}">
+                  {{ g_image | image_url: width: 240 | image_tag: class: 'kd-gallery__thumb-img', widths: '120, 240', sizes: '72px', loading: 'lazy', alt: '' }}
+                </button>
+              {%- endfor -%}
+            </div>
           {%- endif -%}
-          {{
-            image
-            | image_url: width: 1400
-            | image_tag:
-              class: 'kd-pack__image',
-              widths: '400, 600, 800, 1000, 1200, 1400',
-              sizes: '(min-width: 1441px) 640px, (min-width: 992px) 560px, 90vw',
-              loading: 'lazy',
-              alt: section.settings.image_alt
-          }}
-        </picture>
+
+          {%- if gallery_count > 1 -%}
+            <p class="sr-only" aria-live="polite" data-kd-gallery-status></p>
+          {%- endif -%}
+        </div>
       {%- endif -%}
     </div>
 
@@ -481,22 +597,128 @@
       "info": "When set, purchase options, prices, subscription tiers and gallery images are pulled live from this product's variants, selling plans and media — the fields below are used only as a fallback when no product is selected. On a product page, leave empty to use that page's product."
     },
     {
+      "type": "header",
+      "content": "Gallery"
+    },
+    {
+      "type": "paragraph",
+      "content": "Photos 1–6 below are shown when any is set; with none set, the product's own images are used (up to 10). With more than one photo the gallery gets arrows, thumbnails and swipe."
+    },
+    {
       "type": "image_picker",
       "id": "gallery_image_1",
-      "label": "Product photo",
-      "info": "Packshot, ideally on a transparent background. Empty = the product's main image."
+      "label": "Photo 1",
+      "info": "Packshot, ideally on a transparent background."
+    },
+    {
+      "type": "image_picker",
+      "id": "gallery_image_2",
+      "label": "Photo 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "gallery_image_3",
+      "label": "Photo 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "gallery_image_4",
+      "label": "Photo 4"
+    },
+    {
+      "type": "image_picker",
+      "id": "gallery_image_5",
+      "label": "Photo 5"
+    },
+    {
+      "type": "image_picker",
+      "id": "gallery_image_6",
+      "label": "Photo 6"
     },
     {
       "type": "image_picker",
       "id": "image_mobile",
-      "label": "Product photo – mobile",
+      "label": "Photo 1 – mobile",
       "info": "Optional; below 768px."
     },
     {
       "type": "text",
       "id": "image_alt",
-      "label": "Photo alt text",
+      "label": "Photo 1 alt text",
       "default": "Kaadu Ananas Crunchys, Beutel mit Ananasstücken"
+    },
+    {
+      "type": "select",
+      "id": "gallery_ratio",
+      "label": "Photo format",
+      "options": [
+        { "value": "1 / 1", "label": "Square" },
+        { "value": "4 / 5", "label": "Portrait 4:5" },
+        { "value": "4 / 3", "label": "Landscape 4:3" }
+      ],
+      "default": "1 / 1"
+    },
+    {
+      "type": "select",
+      "id": "gallery_fit",
+      "label": "Photo fit",
+      "options": [
+        { "value": "contain", "label": "Whole photo (packshots)" },
+        { "value": "cover", "label": "Fill the frame (crop)" }
+      ],
+      "default": "contain"
+    },
+    {
+      "type": "image_picker",
+      "id": "gallery_shape",
+      "label": "Photo shape (SVG)",
+      "info": "Optional: an SVG with one filled shape masks every photo and thumbnail. Empty = square, sharp corners."
+    },
+    {
+      "type": "checkbox",
+      "id": "gallery_thumbnails",
+      "label": "Show thumbnails",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "thumb_active_color",
+      "label": "Selected thumbnail frame",
+      "default": "#AC0300"
+    },
+    {
+      "type": "header",
+      "content": "Gallery arrows"
+    },
+    {
+      "type": "image_picker",
+      "id": "arrow_icon",
+      "label": "Arrow icon – next (SVG/PNG)",
+      "info": "Pointing right. Empty = the built-in arrow."
+    },
+    {
+      "type": "image_picker",
+      "id": "arrow_icon_prev",
+      "label": "Arrow icon – previous (SVG/PNG)",
+      "info": "Optional. Empty = the next arrow, mirrored."
+    },
+    {
+      "type": "image_picker",
+      "id": "arrow_shape",
+      "label": "Arrow background shape (SVG)",
+      "info": "Optional: an SVG with one filled shape behind the icon. Empty = a square."
+    },
+    {
+      "type": "color",
+      "id": "arrow_bg",
+      "label": "Arrow background",
+      "default": "#FFFFF5"
+    },
+    {
+      "type": "color",
+      "id": "arrow_color",
+      "label": "Arrow icon (built-in arrow)",
+      "default": "#000000"
     },
     {
       "type": "header",
