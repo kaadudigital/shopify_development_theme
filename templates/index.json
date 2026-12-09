@@ -963,7 +963,7 @@
         "use_custom_colors": true,
         "use_gradient_background": false,
         "background_color": "#ac0300",
-        "kicker_color": "#195d0f",
+        "kicker_color": "#000000",
         "heading_color": "#fffff5",
         "text_color": "#fffff5",
         "button_color": "#aeff64",
@@ -973,7 +973,7 @@
         "card_text_color": "#000000",
         "card_link_color": "#b20000",
         "scroll_motion": true,
-        "card_title_color": "#195d0f"
+        "card_title_color": "#000000"
       }
     },
     "kaadu_trial_cta": {
