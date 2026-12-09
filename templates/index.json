@@ -114,6 +114,7 @@
         "link_custom_color": "#fffff5",
         "card_color": "#fffff5",
         "card_text_color": "#000000",
+        "card_title_color": "",
         "card_link_color": "",
         "scroll_motion": true
       }
@@ -504,7 +505,7 @@
         "thumb_active_color": "#ac0300",
         "arrow_icon": "shopify://shop_images/right_arrow_in_spiky_cloud.svg",
         "arrow_shape": "shopify://shop_images/right_arrow_in_spiky_cloud.svg",
-        "arrow_bg": "#FFF5F5",
+        "arrow_bg": "#fff5f5",
         "arrow_color": "#000000",
         "title": "Ananas Crunchys",
         "tagline": "100 % Frucht. 0 % Ausbeutung.",
@@ -971,9 +972,9 @@
         "link_custom_color": "#fffff5",
         "card_color": "#fffff5",
         "card_text_color": "#000000",
+        "card_title_color": "#683838",
         "card_link_color": "#b20000",
-        "scroll_motion": true,
-        "card_title_color": "#000000"
+        "scroll_motion": true
       }
     },
     "kaadu_trial_cta": {
