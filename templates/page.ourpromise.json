@@ -375,7 +375,8 @@
         "card_color": "#fffff5",
         "card_text_color": "#000000",
         "card_link_color": "",
-        "scroll_motion": true
+        "scroll_motion": true,
+        "card_title_color": "#ac0300"
       }
     }
   },
