@@ -1,5 +1,5 @@
 <!doctype html>
-<html class="no-js{% if settings.link_star_icon != blank %} kd-custom-star{% if settings.link_star_recolor == false %} kd-custom-star--own{% endif %}{% endif %}" lang="{{ request.locale.iso_code }}" style="background-color: rgb(84, 42, 118);">
+<html class="no-js{% if settings.link_star_icon != blank and settings.link_star_recolor == false %} kd-custom-star--own{% endif %}" lang="{{ request.locale.iso_code }}" style="background-color: rgb(84, 42, 118);">
   <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -195,16 +195,16 @@
       render 'critical-css'
     -%}
 
-    {%- comment -%} Text link star (Theme settings → Icons): an uploaded SVG replaces the ✶ glyph (assets/base.bundle.css,
-      «TEXT LINKS»); html.kd-custom-star switches it on. {%- endcomment -%}
-    {%- if settings.link_star_icon != blank -%}
-      {%- style -%}
-        :root {
-          --kd-star: url("{{ settings.link_star_icon | image_url: width: 96 }}");
-          --kd-star-size: {{ settings.link_star_size | default: 90 | divided_by: 100.0 }}em;
-        }
-      {%- endstyle -%}
-    {%- endif -%}
+    {%- comment -%} Text link star (Theme settings → Icons): size, and an optional uploaded SVG in place of the Kaadu
+      star (assets/base.bundle.css «TEXT LINKS»). {%- endcomment -%}
+    {%- style -%}
+      :root {
+        --kd-star-size: {{ settings.link_star_size | default: 90 | divided_by: 100.0 }}em;
+        {%- if settings.link_star_icon != blank %}
+        --kd-star: url("{{ settings.link_star_icon | image_url: width: 96 }}");
+        {%- endif %}
+      }
+    {%- endstyle -%}
 
     <style id="manual-critical-css">
       [x-cloak] {

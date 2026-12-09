@@ -124,11 +124,7 @@
     text-decoration: none;
   }
 
-  /* ✶ glyph only without a custom star (html.kd-custom-star → assets/base.bundle.css «TEXT LINKS») */
-  html:not(.kd-custom-star) #{{ section.id }} .kd-footer__social a::before,
-  html:not(.kd-custom-star) #{{ section.id }} .kd-footer__legal a::before {
-    content: "\2736\00a0";
-  }
+  /* The star before social and legal links: Kaadu star from assets/base.bundle.css «TEXT LINKS». */
 
   #{{ section.id }} .kd-footer a:hover {
     text-decoration: underline;

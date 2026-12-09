@@ -1190,15 +1190,15 @@
       {
         "type": "image_picker",
         "id": "link_star_icon",
-        "label": "Star icon (SVG)",
-        "info": "Replaces the ✶ before every text link (not buttons). Empty = the ✶ character."
+        "label": "Star icon – own SVG",
+        "info": "Optional. Replaces the Kaadu star before every text link (not buttons). Empty = the Kaadu star."
       },
       {
         "type": "checkbox",
         "id": "link_star_recolor",
         "label": "Colour the star like the link",
         "default": true,
-        "info": "Off = the SVG keeps its own colours."
+        "info": "Only for an uploaded SVG. Off = it keeps its own colours."
       },
       {
         "type": "range",
