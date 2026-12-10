@@ -12,11 +12,21 @@ function kdScrollIntoView(el) {
   'use strict';
 
   /* [data-kd-focus="element-id"]: a button that moves focus to another element on the page
-     (e.g. "Waitlist beitreten" → the e-mail field). Replaces inline onclick handlers. */
+     (e.g. "Waitlist beitreten" → the e-mail field). Replaces inline onclick handlers.
+     If no element has that ID (typo, or the e-mail section was re-added and got a new generated ID), it falls back to
+     the first visible e-mail field on the page, so the button never silently does nothing. */
+  function kdFocusFallback() {
+    var fields = document.querySelectorAll('input[type="email"]');
+    for (var i = 0; i < fields.length; i++) {
+      if (fields[i].offsetParent !== null) return fields[i];
+    }
+    return null;
+  }
   document.addEventListener('click', function (event) {
     var trigger = event.target.closest('[data-kd-focus]');
     if (!trigger) return;
-    var target = document.getElementById(trigger.getAttribute('data-kd-focus'));
+    var id = (trigger.getAttribute('data-kd-focus') || '').replace(/^#/, '');
+    var target = (id && document.getElementById(id)) || kdFocusFallback();
     if (!target) return;
     event.preventDefault();
     kdScrollIntoView(target);
